@@ -35,7 +35,7 @@ class StatsView(ttk.Frame):
         
         # Refresh button
         ttk.Button(self, text="Actualiser", 
-                  command=self._refresh_stats).pack(pady=5)
+                  command=self.refresh_stats).pack(pady=5)
         
         pass # Le rafraîchissement est géré par la classe App
     
