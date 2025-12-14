@@ -23,3 +23,13 @@ class App:
         self.notebook.add(self.order_view, text='Nouvelle Commande')
         self.notebook.add(self.list_view, text='Liste & Modification')
         self.notebook.add(self.stats_view, text='Statistiques')
+        
+        # Bind tab change event to refresh list view
+        self.notebook.bind("<<NotebookTabChanged>>", self._on_tab_change)
+
+    def _on_tab_change(self, event):
+        selected_tab = self.notebook.tab(self.notebook.select(), "text")
+        if selected_tab == 'Liste & Modification':
+            self.list_view.refresh_list()
+        elif selected_tab == 'Statistiques':
+            self.stats_view.refresh_stats() # Assumer qu'une méthode de rafraîchissement des stats est nécessaire

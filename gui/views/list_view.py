@@ -29,9 +29,9 @@ class ListView(ttk.Frame):
         ttk.Button(mod_frame, text="Supprimer commande", 
                   command=self._delete_order).pack(side='left', padx=5)
         
-        self.bind('<<NotebookTabChanged>>', lambda e: self._refresh_list())
+        pass # Le rafraîchissement est géré par la classe App
     
-    def _refresh_list(self):
+    def refresh_list(self):
         for item in self.orders_tree.get_children():
             self.orders_tree.delete(item)
             

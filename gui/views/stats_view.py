@@ -37,9 +37,9 @@ class StatsView(ttk.Frame):
         ttk.Button(self, text="Actualiser", 
                   command=self._refresh_stats).pack(pady=5)
         
-        self.bind('<<NotebookTabChanged>>', lambda e: self._refresh_stats())
+        pass # Le rafraîchissement est géré par la classe App
     
-    def _refresh_stats(self):
+    def refresh_stats(self):
         # Clear trees
         for tree in (self.items_tree, self.daily_tree):
             for item in tree.get_children():
