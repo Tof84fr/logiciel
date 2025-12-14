@@ -60,7 +60,7 @@ class ListView(ttk.Frame):
             
         idx = self.orders_tree.index(selection[0])
         self.order_manager.modify_hour(idx, new_hour)
-        self._refresh_list()
+        self.refresh_list() # Utiliser la méthode publique
         messagebox.showinfo("Succès", "Heure modifiée")
     
     def _delete_order(self):
@@ -72,5 +72,5 @@ class ListView(ttk.Frame):
         if messagebox.askyesno("Confirmation", "Voulez-vous vraiment supprimer cette commande ?"):
             idx = self.orders_tree.index(selection[0])
             self.order_manager.delete_order(idx)
-            self._refresh_list()
+            self.refresh_list() # Utiliser la méthode publique
             messagebox.showinfo("Succès", "Commande supprimée")

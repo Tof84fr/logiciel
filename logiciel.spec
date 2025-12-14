@@ -10,8 +10,8 @@ a = Analysis(
         ('gui', 'gui'),
         ('utils', 'utils'),
         ('models', 'models'),
-        # Ajout des fichiers de données de ttkthemes
-        (r'/usr/local/lib/python3.11/dist-packages/ttkthemes/themes', 'ttkthemes/themes'),
+        # Ajout des fichiers de données de ttkthemes de manière portable
+        ('ttkthemes/themes', 'ttkthemes/themes'),
     ],
     hiddenimports=['ttkthemes'],
     hookspath=[],
