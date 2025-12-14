@@ -1,6 +1,26 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
+import pkgutil
 
 block_cipher = None
+
+# Fonction pour trouver le chemin du package ttkthemes de manière portable
+def get_ttkthemes_path():
+    try:
+        # Tente de trouver le chemin du module ttkthemes
+        spec = pkgutil.find_loader('ttkthemes')
+        if spec and spec.path:
+            # Le chemin des thèmes est généralement dans le sous-dossier 'themes'
+            return os.path.join(os.path.dirname(spec.path), 'themes')
+    except Exception:
+        pass
+    return None
+
+ttkthemes_path = get_ttkthemes_path()
+ttkthemes_data = []
+if ttkthemes_path:
+    # Ajoute le dossier 'themes' de ttkthemes
+    ttkthemes_data.append((ttkthemes_path, 'ttkthemes/themes'))
 
 a = Analysis(
     ['main.py'],
@@ -10,9 +30,7 @@ a = Analysis(
         ('gui', 'gui'),
         ('utils', 'utils'),
         ('models', 'models'),
-        # Ajout des fichiers de données de ttkthemes de manière portable
-        ('ttkthemes/themes', 'ttkthemes/themes'),
-    ],
+    ] + ttkthemes_data, # Ajout dynamique des données de ttkthemes
     hiddenimports=['ttkthemes'],
     hookspath=[],
     hooksconfig={},
